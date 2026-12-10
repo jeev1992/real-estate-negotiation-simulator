@@ -22,8 +22,8 @@ A **4-hour hands-on workshop** teaching modern AI agent frameworks through a con
 
 | Party | Goal | Starting Position | Walk-Away |
 |---|---|---|---|
-| **Buyer Agent** (GPT-4o) | Buy at lowest price | Offer $425,000 | Over $460,000 |
-| **Seller Agent** (GPT-4o) | Sell at highest price | Counter $477,000 | Below $445,000 |
+| **Buyer Agent** (gpt-6-luna) | Buy at lowest price | Offer $425,000 | Over $460,000 |
+| **Seller Agent** (gpt-6-luna) | Sell at highest price | Counter $477,000 | Below $445,000 |
 
 The negotiation runs for a maximum of **5 rounds**. Agents use real market data (via MCP) to justify every offer.
 
@@ -190,6 +190,13 @@ Then edit `.env` and set:
 OPENROUTER_API_KEY=sk-or-your-key-here   # https://openrouter.ai/keys
 GITHUB_TOKEN=ghp-your-token-here   # Optional — Module 1 GitHub demo only
 ```
+
+**Which model runs?** Every LLM call goes through [OpenRouter](https://openrouter.ai) with this one key. The default model is **`openai/gpt-6-luna`**: it supports tool calling and costs $0.10 / $0.50 per million input / output tokens.
+
+- **ADK agents** read `AGENT_MODEL` from `.env` (default `openrouter/openai/gpt-6-luna`). The `openrouter/` prefix tells LiteLLM to route the call through OpenRouter.
+- **Scripts that use the OpenAI SDK directly** (`github_agent_client.py`, `sse_agent_client.py`, `demos/02_tool_loop_trace.py`) point the SDK at `https://openrouter.ai/api/v1` and use `openai/gpt-6-luna`.
+- **Need a stronger model?** Set `AGENT_MODEL=openrouter/openai/gpt-6-sol` ($2 / $10 per million tokens).
+- gpt-6-luna is a reasoning model, so it ignores `temperature`, and its reasoning tokens count toward `max_tokens`. Leave room in `max_tokens` (the ex05 judge uses 1000).
 
 ### 7. Run a smoke test
 

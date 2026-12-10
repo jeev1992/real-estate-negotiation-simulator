@@ -1,6 +1,6 @@
 # Module 1 — MCP Servers (`m1_mcp`)
 
-**Requires:** `GITHUB_TOKEN` for the GitHub demo. No API key needed for the pricing/inventory servers standalone.
+**Requires:** `OPENROUTER_API_KEY` for the LLM agents (`github_agent_client.py`, `sse_agent_client.py`, `demos/02_tool_loop_trace.py`, ADK solutions) and `GITHUB_TOKEN` for the GitHub demo. No API key needed for the pricing/inventory servers standalone.
 
 This module introduces **MCP (Model Context Protocol)** — the standard that lets AI agents call external tools without knowing where the data comes from.
 
@@ -315,7 +315,7 @@ Three hands-on exercises designed for the **2-hour follow-up review session** he
 
 | Exercise | Difficulty | Task |
 |---|---|---|
-| [`ex01_walk_score_tool.md`](exercises/ex01_walk_score_tool.md) | `[Starter]` | Add a `get_walk_score(zip_code)` tool to `pricing_server.py`. Restart `adk web`, ask a walkability question, watch GPT-4o auto-discover and call the new tool with zero agent-side changes. |
+| [`ex01_walk_score_tool.md`](exercises/ex01_walk_score_tool.md) | `[Starter]` | Add a `get_walk_score(zip_code)` tool to `pricing_server.py`. Restart `adk web`, ask a walkability question, watch gpt-6-luna auto-discover and call the new tool with zero agent-side changes. |
 | [`ex02_multi_server_agent.md`](exercises/ex02_multi_server_agent.md) | `[Core]` | Build an `LlmAgent` from scratch that connects to BOTH `pricing_server` and `inventory_server` simultaneously. Test with cross-server queries; understand how ADK merges tool catalogs across multiple `McpToolset`s. |
 | [`ex03_server_failure_handling.md`](exercises/ex03_server_failure_handling.md) | `[Core]` | Build a multi-server agent that gracefully handles MCP server crashes — detects tool failures via `after_tool_callback` and degrades with fallback responses instead of crashing. The #1 production resilience pattern. |
 
