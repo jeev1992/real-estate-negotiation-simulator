@@ -79,7 +79,7 @@ def get_offer_history(tool_context: ToolContext) -> dict:
     }
 
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 root_agent = LlmAgent(
     name="stateful_agent",

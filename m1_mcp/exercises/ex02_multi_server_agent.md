@@ -18,7 +18,7 @@ m2_adk_multiagents/adk_demos/property_advisor/
 
 Requirements:
 
-- **`root_agent` is an `LlmAgent`** named `property_advisor`, model `openai/gpt-4o`.
+- **`root_agent` is an `LlmAgent`** named `property_advisor`, model `openrouter/openai/gpt-6-luna`.
 - **Two `McpToolset`s** in `tools=[...]`:
   - One pointing at `m1_mcp/pricing_server.py`
   - One pointing at `m1_mcp/inventory_server.py`

@@ -1,7 +1,7 @@
 # Module 1 — Demo Walkthrough & Concept Notes
 
 > **Audience:** Learners working through the M1 MCP demos in `m1_mcp/demos/` (01–05) plus the GitHub MCP and SSE agent demos. Use this as a guided tour while you run.
-> **Prerequisites:** Python environment set up; `OPENAI_API_KEY` available; for the GitHub demo, also a real `GITHUB_TOKEN` (the server is hosted by GitHub — no Node.js needed).
+> **Prerequisites:** Python environment set up; `OPENROUTER_API_KEY` available; for the GitHub demo, also a real `GITHUB_TOKEN` (the server is hosted by GitHub — no Node.js needed).
 > **Read this *while* running:** the five demo scripts in `m1_mcp/demos/` and the two clients (`github_agent_client.py`, `sse_agent_client.py`). Each section corresponds to one demo.
 > **Read this next:** [`mcp_deep_dive.md`](mcp_deep_dive.md) for the conceptual deep-dive on every primitive, transport, and design pattern these demos exercise.
 >
@@ -93,7 +93,7 @@ The full model ↔ host ↔ server tool-calling loop with timestamps. Shows the 
 
 ### How to run
 ```bash
-python m1_mcp/demos/02_tool_loop_trace.py   # requires OPENAI_API_KEY
+python m1_mcp/demos/02_tool_loop_trace.py   # requires OPENROUTER_API_KEY
 ```
 
 ### Actual output (gpt-4o-mini — timings vary by machine and model latency)
@@ -293,7 +293,7 @@ GitHub hosts its official MCP server at `https://api.githubcopilot.com/mcp/` (St
 python m1_mcp/github_agent_client.py                # the two sample queries below
 python m1_mcp/github_agent_client.py "Find popular MCP server implementations"     # tools only
 python m1_mcp/github_agent_client.py --attach repo://modelcontextprotocol/python-sdk/contents/README.md "Summarize what this SDK provides"
-# requires OPENAI_API_KEY + a real GITHUB_TOKEN (read access to public repos is enough)
+# requires OPENROUTER_API_KEY + a real GITHUB_TOKEN (read access to public repos is enough)
 ```
 
 ### Actual output (gpt-4o, sample query 2)

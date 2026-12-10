@@ -33,7 +33,7 @@ m1_mcp/solution/ex03_server_failure_handling/
 
 Requirements:
 
-- **`root_agent` is an `LlmAgent`** named `resilient_advisor`, model `openai/gpt-4o`.
+- **`root_agent` is an `LlmAgent`** named `resilient_advisor`, model `openrouter/openai/gpt-6-luna`.
 - **Two `McpToolset`s** — pricing and inventory servers (same as Exercise 2).
 - **`after_tool_callback`** that uses **structural checks** to distinguish runtime failures from argument errors:
   - **Runtime failures** (response is `None` or empty string): log `[DEGRADED]` and return a fallback dict.

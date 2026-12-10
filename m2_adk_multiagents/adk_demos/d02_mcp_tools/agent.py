@@ -38,7 +38,7 @@ from google.adk.tools.mcp_tool.mcp_toolset import (
 )
 from google.genai import types
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 PRICING_MCP_URL = os.environ.get("PRICING_MCP_URL", "http://127.0.0.1:8001/mcp")
 PRICING_MCP_TOKEN = os.environ.get("PRICING_MCP_TOKEN", "").strip()
 

@@ -21,7 +21,7 @@ from google.adk.agents.callback_context import CallbackContext
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 
 def stop_when_in_range(callback_context: CallbackContext):

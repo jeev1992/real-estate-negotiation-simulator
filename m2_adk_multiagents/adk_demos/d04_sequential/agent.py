@@ -23,7 +23,7 @@ from google.adk.agents import LlmAgent, SequentialAgent
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 market_brief = LlmAgent(
     name="market_brief",

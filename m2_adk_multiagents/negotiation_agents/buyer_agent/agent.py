@@ -42,7 +42,7 @@ def _enforce_buyer_allowlist(
     return None
 
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 root_agent = LlmAgent(
     name="buyer_agent",

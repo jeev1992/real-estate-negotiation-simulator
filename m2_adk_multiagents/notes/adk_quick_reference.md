@@ -28,7 +28,7 @@ from google.adk.agents import LlmAgent
 # negotiation_agents/buyer_agent/agent.py
 root_agent = LlmAgent(
     name="buyer_agent",
-    model="openai/gpt-4o",           # provider/model format
+    model="openrouter/openai/gpt-6-luna",           # provider/model format
     description="Real estate buyer agent for 742 Evergreen Terrace.",
     instruction="...",
     tools=[McpToolset(...)],          # auto-discovers MCP tools
@@ -88,7 +88,7 @@ from google.adk.tools.mcp_tool.mcp_toolset import (
 
 root_agent = LlmAgent(
     name="buyer_agent",
-    model="openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     tools=[
         McpToolset(
             connection_params=StdioConnectionParams(
@@ -141,15 +141,15 @@ adk web --a2a m2_adk_multiagents/negotiation_agents/
 
 ---
 
-## 6. Model ID format — "openai/gpt-4o"
+## 6. Model ID format — "openrouter/openai/gpt-6-luna"
 
 ADK uses `provider/model` format, routed through litellm.
 
 ```python
-OPENAI_MODEL = "openai/gpt-4o"   # not just "gpt-4o"
+AGENT_MODEL = "openrouter/openai/gpt-6-luna"   # not just "gpt-6-luna"
 ```
 
-> **Intuition:** The `openai/` prefix tells ADK which provider to route to. You could swap to `google/gemini-2.0-flash` with one string change.
+> **Intuition:** The `openrouter/` prefix tells ADK (via LiteLLM) which provider to route to — here OpenRouter, which then serves OpenAI's `gpt-6-luna`. You could swap to `google/gemini-2.0-flash` with one string change.
 
 ---
 

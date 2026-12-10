@@ -10,7 +10,7 @@ against prompt injection:
     Catches ~80% of naïve attacks.
 
   Layer 2 — LLM-as-a-Judge (thorough, costs 1 cheap LLM call):
-    If regex passes the message through, a small model (gpt-4o-mini)
+    If regex passes the message through, a small, cheap model (gpt-6-luna)
     classifies whether the text is a negotiation message or an injection
     attempt. This catches paraphrased, multilingual, and creative attacks
     that regex misses.
@@ -57,8 +57,10 @@ from google.genai.types import Content, Part
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
-JUDGE_MODEL = "openai/gpt-4o-mini"  # cheap/fast model for classification
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
+# Cheap/fast model for classification. OpenRouter model ID, called through
+# the OpenAI SDK (not ADK), so no "openrouter/" prefix here.
+JUDGE_MODEL = "openai/gpt-6-luna"
 
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 _PRICING_SERVER = str(_REPO_ROOT / "m1_mcp" / "pricing_server.py")
@@ -120,7 +122,7 @@ def detect_injection(text: str) -> str | None:
 # LLM to classify the message. This catches paraphrased, creative, and
 # multilingual injection attempts that regex misses.
 #
-# Cost: ~100 input tokens + ~10 output tokens per call (gpt-4o-mini).
+# Cost: ~100 input tokens + a few hundred reasoning + output tokens per call (gpt-6-luna).
 # Only called when regex doesn't fire, so most obvious attacks are free.
 
 from openai import OpenAI
@@ -161,15 +163,19 @@ def llm_judge_injection(text: str) -> bool:
     global _judge_client
     try:
         if _judge_client is None:
-            _judge_client = OpenAI()
+            _judge_client = OpenAI(
+                api_key=os.environ.get("OPENROUTER_API_KEY"),
+                base_url="https://openrouter.ai/api/v1",
+            )
         response = _judge_client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=JUDGE_MODEL,
             messages=[
                 {"role": "system", "content": _JUDGE_SYSTEM_PROMPT},
                 {"role": "user", "content": text},
             ],
-            max_tokens=10,
-            temperature=0,
+            # gpt-6-luna reasons before it answers, and those reasoning tokens
+            # count toward max_tokens: leave room or the answer comes back empty.
+            max_tokens=1000,
         )
         verdict = response.choices[0].message.content.strip().upper()
         is_injection = verdict == "INJECTION"

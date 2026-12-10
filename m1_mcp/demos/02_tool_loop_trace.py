@@ -58,8 +58,8 @@ def _mcp_tool_to_openai(tool) -> dict:
 
 
 async def main() -> None:
-    if not os.environ.get("OPENAI_API_KEY"):
-        print("OPENAI_API_KEY not set"); return
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        print("OPENROUTER_API_KEY not set"); return
 
     log("HOST", "connecting to MCP server (stdio subprocess)")
     server_params = StdioServerParameters(
@@ -78,12 +78,15 @@ async def main() -> None:
                 {"role": "user", "content": "What is the estimated value of 742 Evergreen Terrace, Austin, TX 78701?"},
             ]
 
-            client = AsyncOpenAI()
+            client = AsyncOpenAI(
+                api_key=os.environ["OPENROUTER_API_KEY"],
+                base_url="https://openrouter.ai/api/v1",
+            )
             log("MODEL", "receiving prompt + tool catalog")
 
             for hop in range(4):
                 resp = await client.chat.completions.create(
-                    model="gpt-4o-mini", messages=messages, tools=openai_tools
+                    model="openai/gpt-6-luna", messages=messages, tools=openai_tools
                 )
                 choice = resp.choices[0].message
                 if choice.tool_calls:

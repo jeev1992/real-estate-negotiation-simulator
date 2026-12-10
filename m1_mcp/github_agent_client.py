@@ -13,7 +13,7 @@ WHY THIS EXISTS:
 
 HOW IT WORKS — three parties, and only this script talks to both others:
 
-   SCRIPT (MCP host)                 GITHUB MCP SERVER            OPENAI (LLM)
+   SCRIPT (MCP host)                 GITHUB MCP SERVER            LLM (OpenRouter)
    1 initialize            ───────►  capabilities: tools,
                                      resources, prompts
    2 tools/list, resources/templates/list, prompts/list
@@ -35,7 +35,7 @@ HOW IT WORKS — three parties, and only this script talks to both others:
   6. Repeat until the LLM answers without calling tools (max 5 rounds)
 
 WHO CONTROLS EACH PRIMITIVE:
-  Tool      — the MODEL decides     (gpt-4o picks get_latest_release, list_issues)
+  Tool      — the MODEL decides     (the model picks get_latest_release, list_issues)
   Resource  — the APPLICATION       (this script reads and attaches the README)
   Prompt    — a PERSON picks it     (only listed here; a real app shows a menu)
 
@@ -48,7 +48,7 @@ THE SERVER:
 PREREQUISITES:
   1. GITHUB_TOKEN — a real GitHub Personal Access Token (read access to
      public repositories is enough)
-  2. OPENAI_API_KEY — OpenAI API key
+  2. OPENROUTER_API_KEY — OpenRouter API key (https://openrouter.ai/keys)
 
 HOW TO RUN:
   python m1_mcp/github_agent_client.py               # runs the sample queries
@@ -103,7 +103,7 @@ _load_env_file_if_present()
 # ─── Validation ───────────────────────────────────────────────────────────────
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "").strip()
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
 
 _PLACEHOLDER_PREFIXES = ("your_token", "ghp_your", "<your", "TOKEN_HERE")
 if not GITHUB_TOKEN or any(GITHUB_TOKEN.lower().startswith(p) for p in _PLACEHOLDER_PREFIXES):
@@ -111,12 +111,15 @@ if not GITHUB_TOKEN or any(GITHUB_TOKEN.lower().startswith(p) for p in _PLACEHOL
     print("   Get one at: GitHub -> Settings -> Developer Settings -> Personal Access Tokens")
     sys.exit(1)
 
-if not OPENAI_API_KEY or OPENAI_API_KEY.startswith("sk-your"):
-    print("ERROR: OPENAI_API_KEY not set (or is a placeholder).")
+if not OPENROUTER_API_KEY or OPENROUTER_API_KEY.startswith("sk-or-your"):
+    print("ERROR: OPENROUTER_API_KEY not set (or is a placeholder).")
+    print("   Get one at: https://openrouter.ai/keys")
     sys.exit(1)
 
 
-OPENAI_MODEL = "gpt-4o"
+# OpenRouter speaks the OpenAI API: same SDK, different base_url and key.
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+OPENAI_MODEL = "openai/gpt-6-luna"
 
 # GitHub's hosted MCP server, read-only endpoint (no write tools exposed).
 GITHUB_MCP_URL = "https://api.githubcopilot.com/mcp/readonly"
@@ -279,7 +282,7 @@ async def run_agent(query: str, attach_uri: str | None = None) -> str:
             messages.append({"role": "user", "content": query})
 
             # ── 4. Start the agent loop ───────────────────────────────────
-            client = AsyncOpenAI(api_key=OPENAI_API_KEY)
+            client = AsyncOpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
 
             # Agent loop — up to 5 iterations of tool calling
             max_iterations = 5
@@ -290,7 +293,6 @@ async def run_agent(query: str, attach_uri: str | None = None) -> str:
                     model=OPENAI_MODEL,
                     messages=messages,
                     tools=openai_tools,
-                    temperature=0.2,
                 )
 
                 choice = response.choices[0]
@@ -339,7 +341,6 @@ async def run_agent(query: str, attach_uri: str | None = None) -> str:
             response = await client.chat.completions.create(
                 model=OPENAI_MODEL,
                 messages=messages,
-                temperature=0.2,
             )
             final_answer = response.choices[0].message.content or "(no response)"
             _print_answer(final_answer)

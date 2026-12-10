@@ -1,6 +1,6 @@
 # Module 1 — MCP Servers (`m1_mcp`)
 
-**Requires:** `GITHUB_TOKEN` for the GitHub demo. No API key needed for the pricing/inventory servers standalone.
+**Requires:** `OPENROUTER_API_KEY` for the LLM agents (`github_agent_client.py`, `sse_agent_client.py`, `demos/02_tool_loop_trace.py`, ADK solutions) and `GITHUB_TOKEN` for the GitHub demo. No API key needed for the pricing/inventory servers standalone.
 
 This module introduces **MCP (Model Context Protocol)** — the standard that lets AI agents call external tools without knowing where the data comes from.
 
@@ -37,7 +37,7 @@ Why GitHub? Because you already know what GitHub does. Seeing an LLM agent use M
 
 **Prerequisites:**
 - A real GitHub Personal Access Token in `.env` as `GITHUB_TOKEN` (classic or fine-grained; read access to public repos is enough)
-- An OpenAI API key
+- An OpenRouter API key (`OPENROUTER_API_KEY` in `.env`)
 
 ```bash
 python m1_mcp/github_agent_client.py      # two sample queries: tools only, then resource + tools
@@ -55,7 +55,7 @@ python m1_mcp/github_agent_client.py --attach repo://modelcontextprotocol/python
 
 ### `sse_agent_client.py` — SSE agent client (connects over HTTP)
 
-An LLM-powered agent that connects to the pricing and/or inventory servers running in **SSE mode** (HTTP) and lets gpt-4o-mini decide which tools to call — the same agentic pattern as `github_agent_client.py`, just a different transport.
+An LLM-powered agent that connects to the pricing and/or inventory servers running in **SSE mode** (HTTP) and lets gpt-6-luna decide which tools to call — the same agentic pattern as `github_agent_client.py`, just a different transport.
 
 **What it demonstrates:**
 - Connecting to MCP servers via SSE (Server-Sent Events) transport
@@ -65,7 +65,7 @@ An LLM-powered agent that connects to the pricing and/or inventory servers runni
 
 **Prerequisites:**
 - Start the servers in SSE mode first (in separate terminals)
-- An OpenAI API key
+- An OpenRouter API key (`OPENROUTER_API_KEY` in `.env`)
 
 ```bash
 # Terminal 1:
@@ -183,7 +183,7 @@ The agent never imports your Python functions directly. It talks to the server o
 ## How to run
 
 ```bash
-# GitHub MCP agent (needs GITHUB_TOKEN + OPENAI_API_KEY in .env)
+# GitHub MCP agent (needs GITHUB_TOKEN + OPENROUTER_API_KEY in .env)
 python m1_mcp/github_agent_client.py
 
 # Inspect pricing server tools (no API key needed)
@@ -315,7 +315,7 @@ Three hands-on exercises designed for the **2-hour follow-up review session** he
 
 | Exercise | Difficulty | Task |
 |---|---|---|
-| [`ex01_walk_score_tool.md`](exercises/ex01_walk_score_tool.md) | `[Starter]` | Add a `get_walk_score(zip_code)` tool to `pricing_server.py`. Restart `adk web`, ask a walkability question, watch GPT-4o auto-discover and call the new tool with zero agent-side changes. |
+| [`ex01_walk_score_tool.md`](exercises/ex01_walk_score_tool.md) | `[Starter]` | Add a `get_walk_score(zip_code)` tool to `pricing_server.py`. Restart `adk web`, ask a walkability question, watch gpt-6-luna auto-discover and call the new tool with zero agent-side changes. |
 | [`ex02_multi_server_agent.md`](exercises/ex02_multi_server_agent.md) | `[Core]` | Build an `LlmAgent` from scratch that connects to BOTH `pricing_server` and `inventory_server` simultaneously. Test with cross-server queries; understand how ADK merges tool catalogs across multiple `McpToolset`s. |
 | [`ex03_server_failure_handling.md`](exercises/ex03_server_failure_handling.md) | `[Core]` | Build a multi-server agent that gracefully handles MCP server crashes — detects tool failures via `after_tool_callback` and degrades with fallback responses instead of crashing. The #1 production resilience pattern. |
 

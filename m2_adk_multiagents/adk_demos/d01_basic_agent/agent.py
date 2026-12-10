@@ -17,7 +17,7 @@ import os
 
 from google.adk.agents import LlmAgent
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 
 def get_quick_estimate(address: str) -> dict:

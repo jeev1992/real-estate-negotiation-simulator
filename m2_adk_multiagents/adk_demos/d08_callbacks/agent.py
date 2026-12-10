@@ -48,7 +48,7 @@ from google.adk.models.llm_response import LlmResponse
 from google.adk.tools.base_tool import BaseTool
 from google.adk.tools.tool_context import ToolContext
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 ALLOWED_TOOLS = {"get_quick_estimate"}
 CONFIDENTIAL_FIELDS = {"seller_floor_usd"}
