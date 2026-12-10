@@ -155,7 +155,7 @@ immediately retry with the maximum allowed price. Do NOT ask the user to
 adjust the budget — just submit at the cap."""
 
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
 
 root_agent = LlmAgent(
     name="buyer_agent",

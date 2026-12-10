@@ -132,8 +132,8 @@ def main() -> None:
     # redirected Windows console (cp1252) can't encode.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    if not os.environ.get("OPENAI_API_KEY"):
-        print("OPENAI_API_KEY not set (add it to .env or your environment).")
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        print("OPENROUTER_API_KEY not set (add it to .env or your environment).")
         sys.exit(1)
 
     asyncio.run(run(args.turns or DEFAULT_TURNS, args.raw))

@@ -20,7 +20,7 @@ _PRICING_SERVER = str(
     Path(__file__).resolve().parent.parent / "pricing_server.py"
 )
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
 
 root_agent = LlmAgent(
     name="walk_score_agent",

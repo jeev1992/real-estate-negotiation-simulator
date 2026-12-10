@@ -187,7 +187,7 @@ cp .env.example .env
 
 Then edit `.env` and set:
 ```env
-OPENAI_API_KEY=sk-your-key-here
+OPENROUTER_API_KEY=sk-or-your-key-here   # https://openrouter.ai/keys
 GITHUB_TOKEN=ghp-your-token-here   # Optional — Module 1 GitHub demo only
 ```
 
@@ -204,7 +204,7 @@ If it runs cleanly, your Python environment is ready.
 
 ```bash
 # MODULE 1: MCP protocol
-python m1_mcp/github_agent_client.py      # GitHub MCP agent (needs GITHUB_TOKEN + OPENAI_API_KEY)
+python m1_mcp/github_agent_client.py      # GitHub MCP agent (needs GITHUB_TOKEN + OPENROUTER_API_KEY)
 python m1_mcp/pricing_server.py           # Run MCP server standalone (stdio)
 python m1_mcp/pricing_server.py --sse --port 8001  # SSE transport mode
 python m1_mcp/pricing_server.py --http             # Streamable HTTP + JWT auth (needed by ADK demo d02)
@@ -216,7 +216,7 @@ python m1_mcp/demos/03_list_all_primitives.py
 python m1_mcp/demos/04_content_types.py
 python m1_mcp/demos/05_streamable_http_transport.py
 
-# MODULE 2: Google ADK + A2A protocol (needs OPENAI_API_KEY)
+# MODULE 2: Google ADK + A2A protocol (needs OPENROUTER_API_KEY)
 adk web m2_adk_multiagents/adk_demos/               # ADK demos d01–d09 in dropdown
 python m2_adk_multiagents/adk_demos/d09_event_stream/run_event_stream.py  # d09 in the terminal: print every ADK Event
 adk web m2_adk_multiagents/negotiation_agents/       # buyer, seller, negotiation in dropdown
@@ -315,11 +315,11 @@ One-line summary of every runnable file in the workshop, grouped by module. Use 
 adk web --a2a m2_adk_multiagents/negotiation_agents/
     │
     ├── buyer_agent (negotiation_agents/buyer_agent/agent.py)
-    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openai/gpt-4o
+    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openrouter/openai/gpt-4o
     │     └── McpToolset → m1_mcp/pricing_server.py
     │
     ├── seller_agent (negotiation_agents/seller_agent/agent.py)
-    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openai/gpt-4o
+    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openrouter/openai/gpt-4o
     │     ├── McpToolset → m1_mcp/pricing_server.py
     │     └── McpToolset → m1_mcp/inventory_server.py (seller ONLY)
     │
@@ -491,14 +491,14 @@ Use ADK's workflow agents — wrap buyer, mediator, and seller as `sub_agents` o
 pip install mcp
 ```
 
-**`AuthenticationError` from OpenAI**
+**`AuthenticationError` from OpenRouter**
 ```bash
-export OPENAI_API_KEY=sk-your-actual-key
+export OPENROUTER_API_KEY=sk-or-your-actual-key
 ```
 
 **`AuthenticationError` / provider auth failure in ADK runs**
 ```bash
-export OPENAI_API_KEY=sk-your-actual-key
+export OPENROUTER_API_KEY=sk-or-your-actual-key
 ```
 
 **`FileNotFoundError` running MCP servers**

@@ -15,8 +15,7 @@
 #       npx @modelcontextprotocol/inspector python m1_mcp/inventory_server.py
 #
 # API KEYS NEEDED:
-#   Simple version: export OPENAI_API_KEY=sk-...
-#   ADK version:    export OPENAI_API_KEY=sk-...
+#   All LLM calls:  OPENROUTER_API_KEY=sk-or-... in .env (https://openrouter.ai/keys)
 #   GitHub demo:    GITHUB_TOKEN=<real GitHub personal access token> in .env
 #                   (uses GitHub's hosted MCP server — no Node.js needed)
 #   Pricing server auth (--http) + ADK demo d02:
@@ -33,14 +32,15 @@ mcp>=1.0.0,<2.0.0
 
 # ── LLM Providers ────────────────────────────────────────────────────────────
 
-# OpenAI — powers the simple Python agents (GPT-4o)
+# OpenAI SDK — powers the simple Python agents (GPT-4o via OpenRouter's
+# OpenAI-compatible API)
 openai>=1.40.0
 
-# Google ADK — powers the ADK agents (OpenAI-backed model runtime)
+# Google ADK — powers the ADK agents (models served through OpenRouter)
 # Tested with google-adk 2.11. <3: next major version not tested.
 google-adk>=2.11.0,<3.0.0
 
-# LiteLLM — required by ADK for provider-style model IDs (e.g., openai/gpt-4o)
+# LiteLLM — required by ADK for provider-style model IDs (e.g., openrouter/openai/gpt-4o)
 litellm>=1.84.0
 
 # Google Agent2Agent protocol SDK (true networked A2A)

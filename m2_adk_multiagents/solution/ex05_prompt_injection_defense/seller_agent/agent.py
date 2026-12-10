@@ -57,8 +57,10 @@ from google.genai.types import Content, Part
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
-JUDGE_MODEL = "openai/gpt-4o-mini"  # cheap/fast model for classification
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
+# Cheap/fast model for classification. OpenRouter model ID, called through
+# the OpenAI SDK (not ADK), so no "openrouter/" prefix here.
+JUDGE_MODEL = "openai/gpt-4o-mini"
 
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 _PRICING_SERVER = str(_REPO_ROOT / "m1_mcp" / "pricing_server.py")
@@ -161,9 +163,12 @@ def llm_judge_injection(text: str) -> bool:
     global _judge_client
     try:
         if _judge_client is None:
-            _judge_client = OpenAI()
+            _judge_client = OpenAI(
+                api_key=os.environ.get("OPENROUTER_API_KEY"),
+                base_url="https://openrouter.ai/api/v1",
+            )
         response = _judge_client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=JUDGE_MODEL,
             messages=[
                 {"role": "system", "content": _JUDGE_SYSTEM_PROMPT},
                 {"role": "user", "content": text},

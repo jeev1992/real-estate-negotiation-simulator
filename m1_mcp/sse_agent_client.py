@@ -71,12 +71,15 @@ def _load_env_file_if_present(env_path: str = ".env") -> None:
 
 _load_env_file_if_present()
 
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "").strip()
-if not OPENAI_API_KEY or OPENAI_API_KEY.startswith("sk-your"):
-    print("ERROR: OPENAI_API_KEY not set (or is a placeholder).")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
+if not OPENROUTER_API_KEY or OPENROUTER_API_KEY.startswith("sk-or-your"):
+    print("ERROR: OPENROUTER_API_KEY not set (or is a placeholder).")
+    print("   Get one at: https://openrouter.ai/keys")
     sys.exit(1)
 
-OPENAI_MODEL = "gpt-4o-mini"
+# OpenRouter speaks the OpenAI API: same SDK, different base_url and key.
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+OPENAI_MODEL = "openai/gpt-4o-mini"
 
 SAMPLE_QUERIES_PRICING = [
     "What is the market price for 742 Evergreen Terrace, Austin, TX 78701? It's a single-family home.",
@@ -217,7 +220,7 @@ async def run_agent(
         return ""
 
     # ── Agent loop ────────────────────────────────────────────────────
-    client = AsyncOpenAI(api_key=OPENAI_API_KEY)
+    client = AsyncOpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
     messages: list[dict] = [
         {
             "role": "system",

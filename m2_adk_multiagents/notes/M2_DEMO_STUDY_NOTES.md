@@ -1,7 +1,7 @@
 # Module 2 — Demo Walkthrough & Concept Notes
 
 > **Audience:** Learners working through the 9 ADK demos (`d01`–`d09`) and the 3 A2A demos (`a2a_10`–`a2a_12`) plus the orchestrated negotiation with polling and streaming (`a2a_13`) and error handling (`a2a_14`). Use as a guided tour while you run.
-> **Prerequisites:** Python + `OPENAI_API_KEY` set. Familiarity with `mcp_deep_dive.md` helps once you reach demo 02.
+> **Prerequisites:** Python + `OPENROUTER_API_KEY` set. Familiarity with `mcp_deep_dive.md` helps once you reach demo 02.
 > **Read this *while* running:** the demos in `m2_adk_multiagents/adk_demos/` and the negotiation system in `m2_adk_multiagents/negotiation_agents/`. Sections are numbered to match the demos.
 > **Read this next:** [`google_adk_overview.md`](google_adk_overview.md) and [`a2a_protocols.md`](a2a_protocols.md) for the conceptual deep-dives. [`adk_quick_reference.md`](adk_quick_reference.md) is the one-page lookup.
 >
@@ -38,7 +38,7 @@ Open http://localhost:8000, select `d01_basic_agent` from the dropdown.
 ```python
 root_agent = LlmAgent(
     name="basic_agent",              # unique identifier — shows in adk web dropdown
-    model="openai/gpt-4o",           # provider/model format (routed via LiteLLM)
+    model="openrouter/openai/gpt-4o",           # provider/model format (routed via LiteLLM)
     description="...",               # used by other agents for discovery/routing
     instruction="...",               # system prompt — tells the LLM how to behave
     tools=[get_quick_estimate],      # plain Python function — ADK wraps it automatically
@@ -52,7 +52,7 @@ root_agent = LlmAgent(
 | **`LlmAgent`** | The core ADK building block. Combines model + instruction + tools into one declarative object |
 | **`root_agent`** | The magic variable name that `adk web` looks for when discovering agents |
 | **Function tools** | Any Python function with type hints + docstring becomes a tool. ADK generates the JSON schema from the signature. The LLM sees it as a callable function |
-| **`model="openai/gpt-4o"`** | Provider-prefixed model ID. `openai/` tells LiteLLM to route to OpenAI's API. Without the prefix, ADK tries Google's native Gemini integration |
+| **`model="openrouter/openai/gpt-4o"`** | Provider-prefixed model ID. `openrouter/` tells LiteLLM to route the call through OpenRouter (using `OPENROUTER_API_KEY`); `openai/gpt-4o` is the OpenRouter model ID. Without the prefix, ADK tries Google's native Gemini integration |
 | **`description`** | Not shown to the user — used by other agents (in multi-agent setups) to decide whether to delegate to this agent |
 | **`instruction`** | The system prompt. This is where you define personality, strategy, output format, and tool usage guidance |
 | **Tool decision** | The LLM decides WHETHER and WHEN to call tools. The instruction nudges it ("use get_quick_estimate"), but the model makes the final call |
@@ -279,7 +279,7 @@ def _require_tools(callback_context, llm_request):
 
 root_agent = LlmAgent(
     name="mcp_tools_agent",
-    model="openai/gpt-4o",
+    model="openrouter/openai/gpt-4o",
     instruction="... If a tool returns an authorization error, tell the user exactly which permission (scope) is missing ...",
     tools=[
         McpToolset(                                       # ← replaces local function tools
@@ -1614,7 +1614,7 @@ def _enforce_buyer_allowlist(tool, args, tool_context):
 
 root_agent = LlmAgent(
     name="buyer_agent",
-    model="openai/gpt-4o",
+    model="openrouter/openai/gpt-4o",
     instruction="... budget $460K max, target $445K–$455K ...",
     tools=[McpToolset(pricing_server)],
     before_tool_callback=_enforce_buyer_allowlist,
@@ -1690,7 +1690,7 @@ def submit_decision(action: str, price: int, buyer_offer: int, tool_context: Too
 
 root_agent = LlmAgent(
     name="seller_agent",
-    model="openai/gpt-4o",
+    model="openrouter/openai/gpt-4o",
     instruction="... call submit_decision every round; your reply MUST follow what it recorded ...",
     tools=[
         McpToolset(pricing_server),

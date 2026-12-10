@@ -37,7 +37,7 @@ Why GitHub? Because you already know what GitHub does. Seeing an LLM agent use M
 
 **Prerequisites:**
 - A real GitHub Personal Access Token in `.env` as `GITHUB_TOKEN` (classic or fine-grained; read access to public repos is enough)
-- An OpenAI API key
+- An OpenRouter API key (`OPENROUTER_API_KEY` in `.env`)
 
 ```bash
 python m1_mcp/github_agent_client.py      # two sample queries: tools only, then resource + tools
@@ -65,7 +65,7 @@ An LLM-powered agent that connects to the pricing and/or inventory servers runni
 
 **Prerequisites:**
 - Start the servers in SSE mode first (in separate terminals)
-- An OpenAI API key
+- An OpenRouter API key (`OPENROUTER_API_KEY` in `.env`)
 
 ```bash
 # Terminal 1:
@@ -183,7 +183,7 @@ The agent never imports your Python functions directly. It talks to the server o
 ## How to run
 
 ```bash
-# GitHub MCP agent (needs GITHUB_TOKEN + OPENAI_API_KEY in .env)
+# GitHub MCP agent (needs GITHUB_TOKEN + OPENROUTER_API_KEY in .env)
 python m1_mcp/github_agent_client.py
 
 # Inspect pricing server tools (no API key needed)
