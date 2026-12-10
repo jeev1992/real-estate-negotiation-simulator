@@ -142,7 +142,7 @@ def _apply_floor_policy(action: str, price: int, buyer_offer: int | None, floor:
         return {"error": f"{action} at ${price:,} is below your minimum. Use a price at or above it."}
     return {"action": action, "price": price, "note": None}
 
-MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 root_agent = LlmAgent(
     name="seller_agent",

@@ -19,7 +19,7 @@ from google.adk.tools.agent_tool import AgentTool
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 valuator = LlmAgent(
     name="valuator",

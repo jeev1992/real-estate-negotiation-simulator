@@ -315,11 +315,11 @@ One-line summary of every runnable file in the workshop, grouped by module. Use 
 adk web --a2a m2_adk_multiagents/negotiation_agents/
     │
     ├── buyer_agent (negotiation_agents/buyer_agent/agent.py)
-    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openrouter/openai/gpt-4o
+    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openrouter/openai/gpt-6-luna
     │     └── McpToolset → m1_mcp/pricing_server.py
     │
     ├── seller_agent (negotiation_agents/seller_agent/agent.py)
-    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openrouter/openai/gpt-4o
+    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openrouter/openai/gpt-6-luna
     │     ├── McpToolset → m1_mcp/pricing_server.py
     │     └── McpToolset → m1_mcp/inventory_server.py (seller ONLY)
     │

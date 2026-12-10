@@ -55,7 +55,7 @@ python m1_mcp/github_agent_client.py --attach repo://modelcontextprotocol/python
 
 ### `sse_agent_client.py` — SSE agent client (connects over HTTP)
 
-An LLM-powered agent that connects to the pricing and/or inventory servers running in **SSE mode** (HTTP) and lets gpt-4o-mini decide which tools to call — the same agentic pattern as `github_agent_client.py`, just a different transport.
+An LLM-powered agent that connects to the pricing and/or inventory servers running in **SSE mode** (HTTP) and lets gpt-6-luna decide which tools to call — the same agentic pattern as `github_agent_client.py`, just a different transport.
 
 **What it demonstrates:**
 - Connecting to MCP servers via SSE (Server-Sent Events) transport

@@ -124,7 +124,7 @@ class AgentFromScratch:
         while True:
             # Call LLM
             response = await self.client.chat.completions.create(
-                model="gpt-4o",
+                model="openai/gpt-6-luna",
                 messages=self.conversation_history,
                 tools=[t["schema"] for t in self.tools.values()]
             )
@@ -185,7 +185,7 @@ def get_market_price(address: str) -> dict:
 # 2. Create the agent (one clean definition)
 agent = LlmAgent(
     name="buyer_agent",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     description="A real estate buyer agent",
     instruction="You are a buyer agent. Your goal is to purchase the property at the best price.",
     tools=[FunctionTool(get_market_price)]
@@ -250,7 +250,7 @@ agent = LlmAgent(
     description="Real estate buyer",       # For sub-agent discovery
 
     # Intelligence
-    model="openrouter/openai/gpt-4o",                # Provider-style model id in this workshop
+    model="openrouter/openai/gpt-6-luna",                # Provider-style model id in this workshop
     instruction="""
         You are a buyer agent representing a client who wants to purchase
         742 Evergreen Terrace, Austin, TX 78701.
@@ -360,7 +360,7 @@ from google.adk.agents import LlmAgent
 
 buyer = LlmAgent(
     name="buyer",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="...",
     tools=[...]
 )
@@ -476,7 +476,7 @@ from google.adk.tools.built_in import (
 
 agent = LlmAgent(
     name="research_agent",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     tools=[google_search, code_execution]  # Built-in tools, no configuration needed
 )
 ```
@@ -491,7 +491,7 @@ from google.adk.tools import AgentTool
 # Define a specialist agent
 property_research_agent = LlmAgent(
     name="property_research",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="Research properties and provide detailed analysis.",
     tools=[pricing_mcp_tool, google_search]
 )
@@ -499,7 +499,7 @@ property_research_agent = LlmAgent(
 # Use specialist as a tool in main agent
 buyer_agent = LlmAgent(
     name="buyer",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="You are a buyer agent. Use property_research when you need market data.",
     tools=[
         AgentTool(agent=property_research_agent),  # Delegate to specialist
@@ -552,7 +552,7 @@ async def create_buyer_with_mcp():
 
         agent = LlmAgent(
             name="buyer_agent",
-            model="openrouter/openai/gpt-4o",
+            model="openrouter/openai/gpt-6-luna",
             instruction="You are a real estate buyer...",
             tools=[*pricing_tools, *github_tools]
             # Agent now has access to ALL tools from BOTH MCP servers!
@@ -583,7 +583,7 @@ pricing_toolset = McpToolset(
 │                    BUYER AGENT (ADK LlmAgent)                  │
 │                                                                 │
 │  Instruction: "You are a buyer agent for 742 Evergreen..."      │
-│  Model: openrouter/openai/gpt-4o                                            │
+│  Model: openrouter/openai/gpt-6-luna                                            │
 │                                                                 │
 │  Available Tools (from MCP):                                    │
 │    • get_market_price(address, property_type)                   │
@@ -762,14 +762,14 @@ ADK supports multi-agent systems through sub-agents and agent tools.
 # Specialist agents
 property_researcher = LlmAgent(
     name="property_researcher",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     description="Researches property market data and comparables",
     tools=[pricing_mcp_tools]
 )
 
 legal_advisor = LlmAgent(
     name="legal_advisor",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     description="Reviews contract terms and conditions",
     tools=[legal_database_tool]
 )
@@ -777,7 +777,7 @@ legal_advisor = LlmAgent(
 # Coordinator agent
 buyer_coordinator = LlmAgent(
     name="buyer_coordinator",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="""
         You coordinate the real estate purchase process.
         Delegate to specialist agents:
@@ -796,14 +796,14 @@ buyer_coordinator = LlmAgent(
 
 buyer_agent = LlmAgent(
     name="buyer",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="You are a buyer agent. Goal: buy low.",
     tools=[pricing_tools]
 )
 
 seller_agent = LlmAgent(
     name="seller",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="You are a seller agent. Goal: sell high.",
     tools=[pricing_tools, inventory_tools]
 )
@@ -836,7 +836,7 @@ The simplest pattern: agents read and write to `session.state`. No direct calls 
 # Agent 1 writes a result to session state (via output_key)
 buyer_agent = LlmAgent(
     name="buyer",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="Research the property and record your offer.",
     output_key="buyer_offer"   # LlmAgent auto-writes final response here
 )
@@ -844,7 +844,7 @@ buyer_agent = LlmAgent(
 # Agent 2 reads it via template substitution
 seller_agent = LlmAgent(
     name="seller",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="The buyer has offered {buyer_offer}. Respond with a counter-offer.",
     output_key="seller_counter"
 )
@@ -860,7 +860,7 @@ An `LlmAgent` can dynamically invoke another agent via a generated function call
 # The coordinator dynamically delegates based on what's needed
 coordinator = LlmAgent(
     name="coordinator",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="""
         You coordinate property research.
         - Use property_researcher for MLS data and comparable sales
@@ -941,13 +941,13 @@ From the ADK docs:
 ## 10. Model Provider Choices in ADK
 
 ADK supports multiple model providers. In this workshop's Module 2 implementation,
-we configure ADK agents with provider-style OpenRouter model IDs (for example `openrouter/openai/gpt-4o`).
+we configure ADK agents with provider-style OpenRouter model IDs (for example `openrouter/openai/gpt-6-luna`).
 
 ### Example Provider-Style IDs
 
 ```python
-# OpenAI's gpt-4o, served through OpenRouter, via ADK provider-style id
-model = "openrouter/openai/gpt-4o"
+# OpenAI's gpt-6-luna, served through OpenRouter, via ADK provider-style id
+model = "openrouter/openai/gpt-6-luna"
 
 # Other provider-style ids are also possible when configured in your ADK environment
 # (for example, Gemini provider ids).
@@ -957,7 +957,7 @@ model = "openrouter/openai/gpt-4o"
 
 ```
 Framework layer:   Google ADK (agents, sessions, tools, runners)
-Model provider:    OpenRouter (configured as openrouter/openai/gpt-4o)
+Model provider:    OpenRouter (configured as openrouter/openai/gpt-6-luna)
 Tool protocol:     MCP (pricing/inventory servers)
 Agent protocol:    A2A (HTTP JSON-RPC transport in Module 2)
 ```
@@ -989,7 +989,7 @@ from google.adk.tools.mcp_tool.mcp_toolset import McpToolset, StdioConnectionPar
 
 root_agent = LlmAgent(
     name="buyer_agent",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     description="Real estate buyer agent for 742 Evergreen Terrace, Austin TX.",
     instruction=(
         "You are an expert real estate buyer agent...\n"
@@ -1023,7 +1023,7 @@ root_agent = LlmAgent(
 
 root_agent = LlmAgent(
     name="seller_agent",
-    model="openrouter/openai/gpt-4o",
+    model="openrouter/openai/gpt-6-luna",
     instruction="...",
     tools=[
         McpToolset(...)  # pricing server
@@ -1105,11 +1105,11 @@ Without a framework, you'd have to build all of this by hand — raw `while True
 
 ### ❌ "ADK only works with Google Cloud"
 
-**Reality**: ADK runs locally with just a model API key (we use OpenRouter in this workshop via `openrouter/openai/gpt-4o`). You don't need GCP for the workshop. Cloud deployment is optional for production.
+**Reality**: ADK runs locally with just a model API key (we use OpenRouter in this workshop via `openrouter/openai/gpt-6-luna`). You don't need GCP for the workshop. Cloud deployment is optional for production.
 
 ### ❌ "ADK only works with Gemini"
 
-**Reality**: ADK supports other models via LiteLLM integration (this workshop uses `openrouter/openai/gpt-4o`). Gemini has the deepest native integration, but other providers are first-class through the provider-prefixed model id.
+**Reality**: ADK supports other models via LiteLLM integration (this workshop uses `openrouter/openai/gpt-6-luna`). Gemini has the deepest native integration, but other providers are first-class through the provider-prefixed model id.
 
 ### ❌ "McpToolset downloads tools from the internet"
 
@@ -1772,7 +1772,7 @@ adk web --a2a m2_adk_multiagents/negotiation_agents/
 | **SequentialAgent** | Run sub-agents in order |
 | **ParallelAgent** | Run sub-agents concurrently |
 | **LoopAgent** | Run sub-agent in a loop |
-| **Workshop model id** | openrouter/openai/gpt-4o |
+| **Workshop model id** | openrouter/openai/gpt-6-luna |
 
 ---
 

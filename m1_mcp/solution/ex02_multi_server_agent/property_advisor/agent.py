@@ -61,7 +61,7 @@ def _mcp_toolset(server_path: str) -> McpToolset:
 # the LLM. The model doesn't know which server hosts which tool — it just
 # sees a unified function-calling list.
 
-MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 root_agent = LlmAgent(
     name="property_advisor",

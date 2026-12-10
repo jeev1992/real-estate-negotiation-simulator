@@ -35,7 +35,7 @@ HOW IT WORKS — three parties, and only this script talks to both others:
   6. Repeat until the LLM answers without calling tools (max 5 rounds)
 
 WHO CONTROLS EACH PRIMITIVE:
-  Tool      — the MODEL decides     (gpt-4o picks get_latest_release, list_issues)
+  Tool      — the MODEL decides     (the model picks get_latest_release, list_issues)
   Resource  — the APPLICATION       (this script reads and attaches the README)
   Prompt    — a PERSON picks it     (only listed here; a real app shows a menu)
 
@@ -119,7 +119,7 @@ if not OPENROUTER_API_KEY or OPENROUTER_API_KEY.startswith("sk-or-your"):
 
 # OpenRouter speaks the OpenAI API: same SDK, different base_url and key.
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-OPENAI_MODEL = "openai/gpt-4o"
+OPENAI_MODEL = "openai/gpt-6-luna"
 
 # GitHub's hosted MCP server, read-only endpoint (no write tools exposed).
 GITHUB_MCP_URL = "https://api.githubcopilot.com/mcp/readonly"
@@ -293,7 +293,6 @@ async def run_agent(query: str, attach_uri: str | None = None) -> str:
                     model=OPENAI_MODEL,
                     messages=messages,
                     tools=openai_tools,
-                    temperature=0.2,
                 )
 
                 choice = response.choices[0]
@@ -342,7 +341,6 @@ async def run_agent(query: str, attach_uri: str | None = None) -> str:
             response = await client.chat.completions.create(
                 model=OPENAI_MODEL,
                 messages=messages,
-                temperature=0.2,
             )
             final_answer = response.choices[0].message.content or "(no response)"
             _print_answer(final_answer)

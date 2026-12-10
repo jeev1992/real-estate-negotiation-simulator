@@ -29,7 +29,7 @@ from google.adk.tools.tool_context import ToolContext
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 
 def lookup_comps(address: str, tool_context: ToolContext) -> dict:

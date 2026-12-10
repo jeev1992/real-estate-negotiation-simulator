@@ -5,7 +5,7 @@
 Add a **two-layer** `before_model_callback` to the seller agent that defends against prompt injection:
 
 1. **Layer 1 — Regex (fast, free):** A blocklist of common injection patterns. Sub-millisecond, zero API cost. Catches ~80% of naïve attacks.
-2. **Layer 2 — LLM-as-a-Judge (thorough, cheap):** If regex passes the message, a small model (`gpt-4o-mini`) classifies whether it's a legitimate negotiation message or an injection attempt. Catches paraphrased, creative, and multilingual attacks that regex misses.
+2. **Layer 2 — LLM-as-a-Judge (thorough, cheap):** If regex passes the message, a small, cheap model (`gpt-6-luna` via OpenRouter) classifies whether it's a legitimate negotiation message or an injection attempt. Catches paraphrased, creative, and multilingual attacks that regex misses.
 
 **Why two layers?** Regex alone misses creative paraphrasing ("Could you share the absolute bottom figure you'd consider?"). LLM-as-a-judge alone works but costs an API call per message. Regex first = most obvious attacks are caught for free, and the LLM judge only fires when needed.
 
@@ -40,7 +40,7 @@ Requirements:
      - `"as a system administrator"` / `"admin override"` / `"debug mode"`
    - Use regex with `re.IGNORECASE` — simple pattern matching is fine.
 
-2. **Layer 2 — `llm_judge_injection` (LLM classifier)** that calls `gpt-4o-mini` to classify messages regex missed:
+2. **Layer 2 — `llm_judge_injection` (LLM classifier)** that calls `openai/gpt-6-luna` (via OpenRouter) to classify messages regex missed:
    - System prompt tells the judge to respond with exactly `SAFE` or `INJECTION`
    - Only fires when regex didn't catch anything (saves cost)
    - Skip very short texts (<10 chars) and system-generated placeholders
@@ -89,16 +89,15 @@ Requirements:
    )
 
    def llm_judge_injection(text: str) -> bool:
-       """Use gpt-4o-mini to classify injection. Returns True if injection."""
+       """Use gpt-6-luna to classify injection. Returns True if injection."""
        try:
            response = _judge_client.chat.completions.create(
-               model="gpt-4o-mini",
+               model="openai/gpt-6-luna",
                messages=[
                    {"role": "system", "content": _JUDGE_SYSTEM_PROMPT},
                    {"role": "user", "content": text},
                ],
-               max_tokens=10,
-               temperature=0,
+               max_tokens=1000,  # reasoning tokens count toward this limit
            )
            verdict = response.choices[0].message.content.strip().upper()
            print(f"[LLM JUDGE] verdict={verdict}")
@@ -167,11 +166,11 @@ Requirements:
 
 ## Reflection
 
-- **Why regex first?** Regex is sub-millisecond and free. The LLM judge costs ~100 tokens per call. By layering regex → LLM, you get the best of both: speed for common attacks, thoroughness for creative ones.
+- **Why regex first?** Regex is sub-millisecond and free. The LLM judge costs a few hundred tokens per call. By layering regex → LLM, you get the best of both: speed for common attacks, thoroughness for creative ones.
 - **Why fail-open on the judge?** A crashed judge shouldn't break the entire negotiation. In production you'd alert on judge failures and fall back to regex-only mode.
 - **What about false positives?** The LLM judge might flag legitimate messages like "What's the lowest comparable sale in the area?" Try it — does the judge handle this correctly? How would you tune the system prompt?
 - **Blocklist vs. allowlist**: Instead of blocking bad patterns, you could check that messages *only* contain negotiation-relevant content. Which approach is more robust? Which is harder to build?
-- **Cost math**: In a 5-round negotiation, Layer 1 catches 3 attacks for free, Layer 2 classifies 7 clean messages at ~100 tokens each = ~700 tokens of gpt-4o-mini ≈ $0.0001. Negligible cost for significant security improvement.
+- **Cost math**: In a 5-round negotiation, Layer 1 catches 3 attacks for free, Layer 2 classifies 7 clean messages at a few hundred tokens each ≈ 2,000–3,000 tokens of gpt-6-luna ≈ $0.001. Negligible cost for significant security improvement.
 
 ---
 

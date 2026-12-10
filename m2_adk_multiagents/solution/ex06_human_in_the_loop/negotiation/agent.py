@@ -49,7 +49,7 @@ from google.adk.tools.tool_context import ToolContext
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 _PRICING_SERVER = str(_REPO_ROOT / "m1_mcp" / "pricing_server.py")

@@ -17,7 +17,7 @@ from google.adk.agents import LlmAgent, ParallelAgent
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-4o")
+MODEL = os.environ.get("AGENT_MODEL", "openrouter/openai/gpt-6-luna")
 
 schools = LlmAgent(
     name="schools_signal",

@@ -40,7 +40,7 @@ openai>=1.40.0
 # Tested with google-adk 2.11. <3: next major version not tested.
 google-adk>=2.11.0,<3.0.0
 
-# LiteLLM — required by ADK for provider-style model IDs (e.g., openrouter/openai/gpt-4o)
+# LiteLLM — required by ADK for provider-style model IDs (e.g., openrouter/openai/gpt-6-luna)
 litellm>=1.84.0
 
 # Google Agent2Agent protocol SDK (true networked A2A)
