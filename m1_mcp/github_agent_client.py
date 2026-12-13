@@ -116,7 +116,7 @@ if not OPENAI_API_KEY or OPENAI_API_KEY.startswith("sk-your"):
     sys.exit(1)
 
 
-OPENAI_MODEL = "gpt-4o"
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "openai/gpt-4o")
 
 # GitHub's hosted MCP server, read-only endpoint (no write tools exposed).
 GITHUB_MCP_URL = "https://api.githubcopilot.com/mcp/readonly"

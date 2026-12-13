@@ -185,9 +185,16 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Then edit `.env` and set:
+Then edit `.env` and set your [OpenRouter](https://openrouter.ai/keys) key. The workshop calls OpenRouter through its OpenAI-compatible API, so the key goes in `OPENAI_API_KEY` and the base URL/model variables from `.env.example` stay as they are:
 ```env
-OPENAI_API_KEY=sk-your-key-here
+# Base URLs: OpenAI SDK + LiteLLM
+OPENAI_API_KEY=sk-or-v1-your-key-here
+OPENAI_BASE_URL=https://openrouter.ai/api/v1
+OPENAI_API_BASE=https://openrouter.ai/api/v1
+# Plain-OpenAI scripts
+OPENAI_MODEL=openai/gpt-4o-mini
+# ADK agents (extra "openai/" prefix for LiteLLM)
+AGENT_MODEL=openai/openai/gpt-4o-mini
 GITHUB_TOKEN=ghp-your-token-here   # Optional — Module 1 GitHub demo only
 ```
 
@@ -315,11 +322,11 @@ One-line summary of every runnable file in the workshop, grouped by module. Use 
 adk web --a2a m2_adk_multiagents/negotiation_agents/
     │
     ├── buyer_agent (negotiation_agents/buyer_agent/agent.py)
-    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openai/gpt-4o
+    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openai/openai/gpt-4o
     │     └── McpToolset → m1_mcp/pricing_server.py
     │
     ├── seller_agent (negotiation_agents/seller_agent/agent.py)
-    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openai/gpt-4o
+    │     ├── root_agent = LlmAgent(model=AGENT_MODEL)  # default: openai/openai/gpt-4o
     │     ├── McpToolset → m1_mcp/pricing_server.py
     │     └── McpToolset → m1_mcp/inventory_server.py (seller ONLY)
     │
@@ -491,15 +498,16 @@ Use ADK's workflow agents — wrap buyer, mediator, and seller as `sub_agents` o
 pip install mcp
 ```
 
-**`AuthenticationError` from OpenAI**
+**`AuthenticationError` / 401 from the LLM provider (plain scripts or ADK runs)**
+
+Check that `.env` has your OpenRouter key in `OPENAI_API_KEY` and both base URLs set to `https://openrouter.ai/api/v1`. A stale `OPENAI_API_KEY` in your shell environment overrides `.env`:
 ```bash
-export OPENAI_API_KEY=sk-your-actual-key
+export OPENAI_API_KEY=sk-or-v1-your-actual-key
 ```
 
-**`AuthenticationError` / provider auth failure in ADK runs**
-```bash
-export OPENAI_API_KEY=sk-your-actual-key
-```
+**`model not found` / 400 from OpenRouter**
+
+Use OpenRouter model IDs: `OPENAI_MODEL=openai/gpt-4o-mini` and `AGENT_MODEL=openai/openai/gpt-4o-mini` (ADK needs the extra `openai/` prefix).
 
 **`FileNotFoundError` running MCP servers**
 ```bash

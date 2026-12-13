@@ -1,6 +1,6 @@
 # Module 2 — ADK Multi-Agents & A2A Protocol (`m2_adk_multiagents`)
 
-**Requires:** `OPENAI_API_KEY` set as an environment variable
+**Requires:** your OpenRouter key in `OPENAI_API_KEY` (plus the OpenRouter base URL and model variables from `.env.example`)
 
 This module teaches Google's Agent Development Kit (ADK) from first principles, then shows how agents communicate over the A2A protocol.
 

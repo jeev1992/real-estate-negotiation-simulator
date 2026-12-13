@@ -57,8 +57,8 @@ from google.genai.types import Content, Part
 
 import os
 
-MODEL = os.environ.get("AGENT_MODEL", "openai/gpt-4o")
-JUDGE_MODEL = "openai/gpt-4o-mini"  # cheap/fast model for classification
+MODEL = os.environ.get("AGENT_MODEL", "openai/openai/gpt-4o")
+JUDGE_MODEL = "openai/openai/gpt-4o-mini"  # cheap/fast model for classification
 
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 _PRICING_SERVER = str(_REPO_ROOT / "m1_mcp" / "pricing_server.py")
@@ -163,7 +163,7 @@ def llm_judge_injection(text: str) -> bool:
         if _judge_client is None:
             _judge_client = OpenAI()
         response = _judge_client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=os.environ.get("OPENAI_MODEL", "openai/gpt-4o-mini"),
             messages=[
                 {"role": "system", "content": _JUDGE_SYSTEM_PROMPT},
                 {"role": "user", "content": text},

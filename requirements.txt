@@ -15,8 +15,9 @@
 #       npx @modelcontextprotocol/inspector python m1_mcp/inventory_server.py
 #
 # API KEYS NEEDED:
-#   Simple version: export OPENAI_API_KEY=sk-...
-#   ADK version:    export OPENAI_API_KEY=sk-...
+#   OpenRouter key (https://openrouter.ai/keys) in OPENAI_API_KEY, plus the
+#   OPENAI_BASE_URL / OPENAI_API_BASE / OPENAI_MODEL / AGENT_MODEL values from
+#   .env.example (the same setup serves the simple and ADK versions)
 #   GitHub demo:    GITHUB_TOKEN=<real GitHub personal access token> in .env
 #                   (uses GitHub's hosted MCP server — no Node.js needed)
 #   Pricing server auth (--http) + ADK demo d02:
